@@ -1,7 +1,7 @@
-import { Button } from "./components/ui/button";
+import MultiStepForm from "./components/multi-step-form";
 
 const App = () => {
-  return <Button variant={"outline"}>App</Button>;
+  return <MultiStepForm />;
 };
 
 export default App;

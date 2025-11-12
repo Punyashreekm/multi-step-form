@@ -14,3 +14,29 @@ export const professionalInfoSchema = z.object({
     experience: z.enum(["0-1", "3-5", "6-10", "10+"]),
     industry: z.string().min(1, "Industry is required"),
 });
+
+export const billingInfoSchema = z.object({
+    cardNumber: z
+        .string()
+        .min(16, "Card number must be 16 digits")
+        .max(16, "Card number must be 16 digits"),
+    cardHolder: z.string().min(1, "Card holder name is required"),
+    expiryDate: z.string().min(5, "Expiry date is required"),
+    cvv: z.string().min(3, "Invalid CVV").max(4),
+});
+
+
+export type PersonalInfo = z.infer<typeof personalInfoSchema>;
+export type ProfessionalInfo = z.infer<typeof professionalInfoSchema>;
+export type BillingInfo = z.infer<typeof billingInfoSchema>;
+
+
+export type StepFormData = PersonalInfo | ProfessionalInfo | BillingInfo;
+
+export type AllFormData = PersonalInfo & ProfessionalInfo & BillingInfo;
+
+export interface Step {
+    id: string;
+    name: string;
+    icon: React.ComponentType<{ className?: string }>;
+}
