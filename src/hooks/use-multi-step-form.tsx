@@ -1,6 +1,6 @@
-import { billingInfoSchema, personalInfoSchema, professionalInfoSchema, type Step } from "@/types";
+import { billingInfoSchema, personalInfoSchema, professionalInfoSchema, type Step, type StepFormData } from "@/types";
 import { Briefcase, CreditCard, User } from "lucide-react";
-
+import { useState } from "react";
 const stepSchemas = [personalInfoSchema, professionalInfoSchema, billingInfoSchema];
 
 export const steps: Step[] = [
@@ -16,4 +16,51 @@ export function useMultiStepForm() {
 
   const isFirstStep = currentStep === 0;
   const isLastStep = currentStep === steps.length - 1;
+
+  // returns the schema for the current step
+  const getCurrentStepSchema = () => stepSchemas[currentStep];
+
+  // Go to next step
+  const goToNextStep = () => {
+    if (!isLastStep) setCurrentStep((prev) => prev + 1);
+  };
+
+  // Go to previous step
+  const goToPreviousStep = () => {
+    if (!isFirstStep) setCurrentStep((prev) => prev - 1);
+  };
+
+  // Update form data
+  const updateFormData = (newData: Partial<StepFormData>) => {
+    setFormData((prev) => ({ ...prev, ...newData }));
+  };
+
+  // Submit form submission
+  const submitForm = (data: StepFormData) => {
+    console.log("Final submitted data:", data);
+    setIsSubmitted(true);
+  };
+
+  // reset the form entirely
+  const resetForm = () => {
+    setFormData({});
+    setCurrentStep(0);
+    setIsSubmitted(false);
+  };
+
+  return {
+    currentStep,
+    isFirstStep,
+    isLastStep,
+    formData,
+    isSubmitted,
+    steps,
+
+    goToNextStep,
+    goToPreviousStep,
+    updateFormData,
+    submitForm,
+    resetForm,
+    getCurrentStepSchema,
+  };
 }
